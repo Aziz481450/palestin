@@ -1,0 +1,331 @@
+/* === TOTAL.CSS - STYLE ÉLÉGANT POUR SOUTIEN PALESTINE === */
+
+/* Variables couleurs Palestine */
+:root {
+  --black: #000000;
+  --white: #FFFFFF;
+  --green: #149954;
+  --red: #E4312b;
+  --dark-blue: #154360;
+  --blue: #1a5276;
+  --light-bg: #f8f9fa;
+}
+
+/* Reset et base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: var(--light-bg);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* Navigation */
+.navbar {
+  background: var(--dark-blue);
+  padding: 15px 0;
+}
+
+.navbar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar-brand {
+  color: var(--white);
+  font-size: 24px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.navbar-nav {
+  display: flex;
+  list-style: none;
+}
+
+.nav-item {
+  margin-left: 20px;
+}
+
+.nav-link {
+  color: var(--white);
+  text-decoration: none;
+  padding: 8px 15px;
+  border-radius: 4px;
+  transition: background 0.3s;
+}
+
+.nav-link:hover, .nav-link.active {
+  background: var(--blue);
+}
+
+/* Drapeau Palestine */
+.palestine-flag {
+  height: 8px;
+  background: linear-gradient(to right, var(--black) 33%, var(--white) 33%, var(--white) 66%, var(--green) 66%);
+  position: relative;
+}
+
+.palestine-flag::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 20%;
+  background: var(--red);
+}
+
+/* Hero/Bannière */
+.hero {
+  background: var(--dark-blue);
+  color: var(--white);
+  padding: 60px 0;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 18px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Cartes */
+.card {
+  background: var(--white);
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  overflow: hidden;
+  margin-bottom: 20px;
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card-header {
+  background: var(--dark-blue);
+  color: var(--white);
+  padding: 15px 20px;
+  font-weight: bold;
+}
+
+.card-body {
+  padding: 20px;
+}
+
+.card-title {
+  font-size: 20px;
+  margin-bottom: 10px;
+  color: var(--dark-blue);
+}
+
+/* Boutons */
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: var(--dark-blue);
+  color: var(--white);
+  text-decoration: none;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.3s;
+  font-weight: 500;
+}
+
+.btn:hover {
+  background: var(--blue);
+}
+
+.btn-block {
+  display: block;
+  width: 100%;
+}
+
+.btn-primary { background: var(--dark-blue); }
+.btn-success { background: var(--green); }
+.btn-warning { background: var(--red); }
+.btn-info { background: var(--blue); }
+
+/* Formulaires */
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+.form-control:focus {
+  border-color: var(--blue);
+  outline: none;
+}
+
+.form-check {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.form-check-input {
+  margin-right: 10px;
+}
+
+/* Tableau de bord */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  background: var(--white);
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 20px;
+  text-align: center;
+}
+
+.stat-card h3 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.bg-primary { background: var(--dark-blue); color: var(--white); }
+.bg-success { background: var(--green); color: var(--white); }
+.bg-warning { background: var(--red); color: var(--white); }
+.bg-info { background: var(--blue); color: var(--white); }
+
+/* Listes */
+.list-group {
+  list-style: none;
+}
+
+.list-group-item {
+  padding: 10px 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.list-group-item:last-child {
+  border-bottom: none;
+}
+
+/* Grille */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -15px;
+}
+
+.col {
+  flex: 1;
+  padding: 0 15px;
+}
+
+.col-1 { flex: 0 0 8.333%; }
+.col-2 { flex: 0 0 16.666%; }
+.col-3 { flex: 0 0 25%; }
+.col-4 { flex: 0 0 33.333%; }
+.col-5 { flex: 0 0 41.666%; }
+.col-6 { flex: 0 0 50%; }
+.col-7 { flex: 0 0 58.333%; }
+.col-8 { flex: 0 0 66.666%; }
+.col-9 { flex: 0 0 75%; }
+.col-10 { flex: 0 0 83.333%; }
+.col-11 { flex: 0 0 91.666%; }
+.col-12 { flex: 0 0 100%; }
+
+/* Utilitaires */
+.text-center { text-align: center; }
+.text-white { color: var(--white); }
+.mb-0 { margin-bottom: 0; }
+.mb-1 { margin-bottom: 10px; }
+.mb-2 { margin-bottom: 15px; }
+.mb-3 { margin-bottom: 20px; }
+.mb-4 { margin-bottom: 25px; }
+.mt-1 { margin-top: 10px; }
+.mt-2 { margin-top: 15px; }
+.mt-3 { margin-top: 20px; }
+.mt-4 { margin-top: 25px; }
+.p-1 { padding: 10px; }
+.p-2 { padding: 15px; }
+.p-3 { padding: 20px; }
+.py-1 { padding: 10px 0; }
+.py-2 { padding: 15px 0; }
+.py-3 { padding: 20px 0; }
+.w-100 { width: 100%; }
+.d-block { display: block; }
+.d-grid { display: grid; }
+.gap-1 { gap: 10px; }
+.gap-2 { gap: 15px; }
+
+/* Pied de page */
+footer {
+  background: var(--dark-blue);
+  color: var(--white);
+  text-align: center;
+  padding: 20px 0;
+  margin-top: 40px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar .container {
+    flex-direction: column;
+  }
+  
+  .navbar-nav {
+    margin-top: 15px;
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .nav-item {
+    margin: 5px 0;
+  }
+  
+  .col-1, .col-2, .col-3, .col-4, 
+  .col-5, .col-6, .col-7, .col-8, 
+  .col-9, .col-10, .col-11, .col-12 {
+    flex: 0 0 100%;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .hero h1 {
+    font-size: 28px;
+  }
+}

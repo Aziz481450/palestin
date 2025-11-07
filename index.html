@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soutien à la Palestine</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --palestine-red: #CE1126;
+      --palestine-black: #000000;
+      --palestine-white: #FFFFFF;
+      --palestine-green: #007A3D;
+      --light-bg: #f8f9fa;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--light-bg);
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Header avec les couleurs du drapeau palestinien */
+    header {
+      background: linear-gradient(135deg, var(--palestine-black) 0%, var(--palestine-black) 25%, 
+                                         var(--palestine-white) 25%, var(--palestine-white) 50%,
+                                         var(--palestine-green) 50%, var(--palestine-green) 75%,
+                                         var(--palestine-red) 75%, var(--palestine-red) 100%);
+      color: var(--palestine-white);
+      padding: 80px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-content {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 30px;
+      border-radius: 15px;
+      display: inline-block;
+      backdrop-filter: blur(5px);
+    }
+
+    header h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      animation: fadeIn 1.5s ease-out;
+      color: var(--palestine-white);
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+
+    header p {
+      font-size: 1.3rem;
+      opacity: 0.9;
+      animation: fadeIn 1.5s ease-out 0.5s both;
+      color: var(--palestine-white);
+    }
+
+    /* Navigation */
+    nav {
+      background: var(--palestine-black);
+      display: flex;
+      justify-content: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+
+    nav a {
+      color: var(--palestine-white);
+      text-decoration: none;
+      padding: 20px 30px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      position: relative;
+      font-weight: 600;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 3px;
+      background: var(--palestine-red);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+
+    nav a:hover::after {
+      width: 80%;
+    }
+
+    nav a:hover {
+      background: rgba(206, 17, 38, 0.1);
+    }
+
+    /* Sections */
+    section {
+      max-width: 1000px;
+      margin: 40px auto;
+      background: var(--palestine-white);
+      padding: 50px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      border-left: 5px solid var(--palestine-green);
+      animation: slideIn 1s ease-out;
+    }
+
+    h2 {
+      color: var(--palestine-black);
+      margin-bottom: 25px;
+      font-size: 2.2rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background: var(--palestine-red);
+      border-radius: 2px;
+    }
+
+    /* Formulaires */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    input, textarea {
+      padding: 18px 20px;
+      border: 2px solid #e1e5e9;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      background: var(--palestine-white);
+      width: 100%;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--palestine-green);
+      box-shadow: 0 0 0 3px rgba(0, 122, 61, 0.1);
+    }
+
+    /* Boutons */
+    button {
+      background: linear-gradient(135deg, var(--palestine-green) 0%, var(--palestine-black) 100%);
+      color: var(--palestine-white);
+      padding: 18px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0, 122, 61, 0.3);
+      background: linear-gradient(135deg, var(--palestine-black) 0%, var(--palestine-green) 100%);
+    }
+
+    /* Cartes d'information */
+    .info-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .card {
+      background: var(--palestine-white);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      text-align: center;
+      border-top: 4px solid var(--palestine-red);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card i {
+      font-size: 2.5rem;
+      color: var(--palestine-green);
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      color: var(--palestine-black);
+      margin-bottom: 15px;
+      font-size: 1.3rem;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, var(--palestine-black) 0%, var(--palestine-green) 100%);
+      color: var(--palestine-white);
+      text-align: center;
+      padding: 60px 20px;
+      margin-top: 80px;
+    }
+
+    .social-icons {
+      margin: 25px 0;
+    }
+
+    .social-icons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      background: rgba(255,255,255,0.1);
+      color: var(--palestine-white);
+      margin: 0 10px;
+      font-size: 20px;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      background: var(--palestine-red);
+      transform: translateY(-3px);
+    }
+
+    /* Animations CSS */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2.5rem;
+      }
+      
+      nav {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      nav a {
+        padding: 15px;
+      }
+      
+      section {
+        margin: 20px;
+        padding: 30px;
+      }
+      
+      .info-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Style spécial pour la section d'urgence */
+    .urgent {
+      border-left-color: var(--palestine-red);
+      background: linear-gradient(135deg, #fff 0%, #fff8f8 100%);
+    }
+
+    .urgent h2 {
+      color: var(--palestine-red);
+    }
+
+    .quote {
+      font-style: italic;
+      text-align: center;
+      padding: 20px;
+      border-left: 4px solid var(--palestine-green);
+      background: rgba(0, 122, 61, 0.05);
+      margin: 20px 0;
+      border-radius: 0 10px 10px 0;
+    }
+
+    /* Liens vers les autres pages */
+    .page-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .page-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: var(--palestine-black);
+      padding: 20px;
+      border-radius: 10px;
+      background: var(--palestine-white);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      width: 150px;
+      text-align: center;
+    }
+
+    .page-link:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      color: var(--palestine-green);
+    }
+
+    .page-link i {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      color: var(--palestine-green);
+    }
+
+    .page-link span {
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-content">
+      <h1><i class="fas fa-dove"></i> Soutien à la Palestine</h1>
+      <p>Solidarité, liberté et justice pour le peuple palestinien</p>
+    </div>
+  </header>
+
+  <nav>
+    <a href="index.html" class="active"><i class="fas fa-home"></i> Accueil</a>
+    <a href="login.html"><i class="fas fa-sign-in-alt"></i> Connexion</a>
+    <a href="signup.html"><i class="fas fa-user-plus"></i> Inscription</a>
+    <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Tableau de bord</a>
+    <a href="donation.html"><i class="fas fa-hand-holding-heart"></i> Dons</a>
+    <a href="events.html"><i class="fas fa-calendar-alt"></i> Événements</a>
+  </nav>
+
+  <section id="accueil">
+    <h2>Notre Mission</h2>
+    <p>Nous sommes un mouvement de solidarité dédié à soutenir le peuple palestinien dans sa lutte pour la liberté, la justice et l'autodétermination.</p>
+    
+    <div class="quote">
+      "La liberté est un droit fondamental pour tous les peuples."
+    </div>
+
+    <div class="info-cards">
+      <div class="card">
+        <i class="fas fa-peace"></i>
+        <h3>Paix et Justice</h3>
+        <p>Promouvoir une solution juste et durable pour la paix</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-hands"></i>
+        <h3>Solidarité</h3>
+        <p>Soutenir les droits et la dignité du peuple palestinien</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-microphone-alt"></i>
+        <h3>Plaidoyer</h3>
+        <p>Donner une voix à ceux qui ne sont pas entendus</p>
+      </div>
+    </div>
+
+    <div class="page-links">
+      <a href="login.html" class="page-link">
+        <i class="fas fa-sign-in-alt"></i>
+        <span>Connexion</span>
+      </a>
+      <a href="signup.html" class="page-link">
+        <i class="fas fa-user-plus"></i>
+        <span>Inscription</span>
+      </a>
+      <a href="dashboard.html" class="page-link">
+        <i class="fas fa-tachometer-alt"></i>
+        <span>Tableau de bord</span>
+      </a>
+      <a href="donation.html" class="page-link">
+        <i class="fas fa-hand-holding-heart"></i>
+        <span>Faire un don</span>
+      </a>
+      <a href="events.html" class="page-link">
+        <i class="fas fa-calendar-alt"></i>
+        <span>Événements</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="actions" class="urgent">
+    <h2>Actions Urgentes</h2>
+    <p>Votre soutien est crucial pour faire avancer la cause palestinienne. Voici comment vous pouvez aider :</p>
+    
+    <div class="info-cards">
+      <div class="card">
+        <i class="fas fa-hand-holding-usd"></i>
+        <h3>Soutien Financier</h3>
+        <p>Aidez les familles et les communautés dans le besoin</p>
+        <a href="donation.html" class="btn" style="margin-top: 15px; display: inline-block;">Faire un don</a>
+      </div>
+      <div class="card">
+        <i class="fas fa-megaphone"></i>
+        <h3>Sensibilisation</h3>
+        <p>Partagez l'information sur les réseaux sociaux</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-pencil-alt"></i>
+        <h3>Pétitions</h3>
+        <p>Signez et créez des pétitions pour le changement</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="dons">
+    <h2>Soutien et Dons</h2>
+    <p>Votre générosité permet de financer des projets humanitaires essentiels :</p>
+    
+    <form>
+      <div>
+        <input type="text" placeholder="Nom complet" required>
+      </div>
+      <div>
+        <input type="email" placeholder="Adresse email" required>
+      </div>
+      <div>
+        <select style="padding: 18px 20px; border: 2px solid #e1e5e9; border-radius: 10px; font-size: 16px; width: 100%;">
+          <option value="">Choisir le type de soutien</option>
+          <option value="medical">Aide médicale</option>
+          <option value="education">Éducation</option>
+          <option value="urgence">Aide d'urgence</option>
+          <option value="general">Soutien général</option>
+        </select>
+      </div>
+      <div>
+        <textarea placeholder="Message de soutien (optionnel)"></textarea>
+      </div>
+      <button type="submit">Faire un don</button>
+    </form>
+  </section>
+
+  <section id="info">
+    <h2>Informations</h2>
+    <p>Restez informé sur la situation en Palestine et sur nos actions de solidarité.</p>
+    
+    <div class="info-cards">
+      <div class="card">
+        <i class="fas fa-newspaper"></i>
+        <h3>Actualités</h3>
+        <p>Suivez les derniers développements</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-book"></i>
+        <h3>Ressources</h3>
+        <p>Documents et informations importantes</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-calendar-alt"></i>
+        <h3>Événements</h3>
+        <p>Manifestations et rassemblements</p>
+        <a href="events.html" class="btn" style="margin-top: 15px; display: inline-block;">Voir les événements</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Rejoignez notre mouvement de solidarité. Ensemble, nous pouvons faire la différence.</p>
+    
+    <form>
+      <div>
+        <input type="text" placeholder="Votre nom" required>
+      </div>
+      <div>
+        <input type="email" placeholder="Votre email" required>
+      </div>
+      <div>
+        <textarea placeholder="Votre message" required></textarea>
+      </div>
+      <button type="submit">Envoyer le message</button>
+    </form>
+  </section>
+
+  <footer>
+    <p><strong>Rejoignez le mouvement de solidarité</strong></p>
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+      <a href="#"><i class="fab fa-telegram"></i></a>
+    </div>
+    <p>"Notre humanité se mesure à notre solidarité"</p>
+    <p style="margin-top: 20px; opacity: 0.8;">&copy; 2025 Comité de Soutien à la Palestine. Tous droits réservés.</p>
+  </footer>
+
+</body>
+</html>
